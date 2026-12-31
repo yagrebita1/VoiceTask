@@ -1,0 +1,21 @@
+.gradle/
+**/build/
+local.properties
+.idea/
+*.iml
+*.jks
+*.keystore
+server/.env
+server/node_modules/
+*.wav
+*.pcm
+captures-privees/
+
+# Local secrets and signing artifacts
+.env
+.env.*
+!.env.example
+*.apk
+*.aab
+*.p12
+*.pem

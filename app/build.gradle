@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+def props = new Properties()
+def local = rootProject.file('local.properties')
+if (local.exists()) local.withInputStream { props.load(it) }
+def token = props.getProperty('vt.token', '')
+if (!(token ==~ /[0-9a-f]{64}/)) token = ''
+android {
+    namespace 'com.voicetask.app'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.voicetask.app'
+        minSdk 26
+        targetSdk 35
+        versionCode 2
+        versionName '2.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+    buildFeatures { buildConfig true }
+    buildTypes {
+        debug {
+            buildConfigField 'String', 'API_URL', '"http://127.0.0.1:8787"'
+            buildConfigField 'String', 'API_TOKEN', '"' + token + '"'
+        }
+        release {
+            buildConfigField 'String', 'API_URL', '""'
+            buildConfigField 'String', 'API_TOKEN', '""'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    androidTestImplementation 'androidx.test.ext:junit:1.2.1'
+    androidTestImplementation 'androidx.test:runner:1.6.2'
+    androidTestImplementation 'androidx.test:core:1.6.1'
+}
