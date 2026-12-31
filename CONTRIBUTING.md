@@ -8,7 +8,7 @@ Le socle commun est le TP 00. Chaque membre travaille dans Android Studio, sur s
 | Habiba | feature/habiba-voice | WAV, dictée continue, transcription |
 | Kako | feature/kako-ai | Extraction IA multi-tâches |
 | Halima Tou | feature/halima-storage | SQLite et préférences |
-| Yakawa | develop (socle), feature/yakawa-reminders (integration) | Rappels, sécurité, intégration et tests |
+| Yakawa | develop (socle), feature/yakawa-integration (après fusion des quatre PR) | Rappels, sécurité, intégration et tests |
 
 Première récupération (dans un nouveau dossier) :
 ```powershell
@@ -29,5 +29,7 @@ Ouvrir la racine dans Android Studio, synchroniser Gradle et tester avec `.\grad
 
 Avant chaque commit : git status, git diff, tests, puis git add avec les chemins des fichiers modifiés, git commit et git push -u origin NOM_DE_BRANCHE.
 Créer une Pull Request vers develop, pas main. Indiquer les tests passés, les limites et préparer une démonstration. Faire relire les modifications de contrats communs. Le responsable valide les merges après test. Aucune réécriture de l'historique ; aucune clé, jeton, audio ou transcription privée dans Git.
+
+Yakawa créera sa branche feature/yakawa-integration depuis develop actualisée après fusion des quatre PR.
 
 Une fois toutes les fonctionnalités intégrées et testées, une PR develop -> main publiera la version de groupe.
